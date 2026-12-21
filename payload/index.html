@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+<title>Nokia AOD311NK Console</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1117;--card:#151b23;--line:#29323d;--text:#e6edf3;--dim:#98a7b5;--accent:#73d9b5;--blue:#9cbcf5;--warn:#f1cb8f;--red:#f0a1a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}a{color:var(--blue);text-decoration:none}button{border:1px solid var(--line);background:#1d2631;color:var(--text);border-radius:8px;padding:10px 14px;min-height:42px;font-weight:600;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:not(:disabled):hover{border-color:var(--accent)}button.primary{background:var(--accent);color:#10251e;border-color:var(--accent)}button.danger{color:var(--red)}input:not([type=checkbox]),select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#0f151d;color:var(--text);min-width:0}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:20px;font-weight:700;letter-spacing:-.02em}h2{font-size:16px;font-weight:650}h3{font-size:15px;font-weight:650}.shell{max-width:1020px;padding:18px;margin:auto}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px}.meta,.sub,small{font-size:12px;color:var(--dim)}.meta{margin-top:3px}.right,.actions,.linehead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.linehead{justify-content:space-between;margin-bottom:14px}.actions>*{flex:1 1 auto}.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;border:1px solid var(--line);border-radius:11px;padding:4px;background:#10161d;margin-bottom:16px}.tabs button{padding:10px 4px;min-height:42px;border:0;background:transparent;color:var(--dim);font-weight:600}.tabs button[aria-selected=true]{background:#23352f;color:var(--accent)}.stack{display:grid;gap:12px}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.card{min-width:0;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}.status{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:12px}.status::before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.good{color:var(--accent)}.bad{color:var(--red)}.warn{color:var(--warn)}.badge{font-size:12px;font-weight:600;color:var(--dim);padding:3px 7px;background:#202a34;border-radius:6px}.badge.good{color:var(--accent);background:#1a352c}.badge.warn{color:var(--warn);background:#382d20}.carrier{font-size:27px;font-weight:700;line-height:1.2}.summary{display:flex;justify-content:space-between;gap:12px;align-items:start}.signal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.tile{background:#0f151d;border:1px solid #242c36;border-radius:9px;padding:12px;min-width:0}.tile span{display:block;color:var(--dim);font-size:12px}.tile strong{display:block;font-size:19px;margin-top:5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.tile .unit{font-size:12px;font-weight:400;color:var(--dim);display:inline}.kv{margin:8px 0 0}.kv>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:start;padding:9px 0;border-top:1px solid #242c36}.kv dt{color:var(--dim);font-size:13px}.kv dd{margin:0;text-align:right;overflow-wrap:anywhere;white-space:pre-line;font-size:13px;font-variant-numeric:tabular-nums}.field{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}.note{font-size:13px;color:var(--dim);line-height:1.45;margin-top:9px}.metric{margin-top:12px}.metric-top{display:flex;justify-content:space-between;gap:8px;font-size:13px}.meter{width:100%;height:7px;border-radius:8px;display:block;margin-top:8px;appearance:none;border:none;background:#2b343f}.meter::-webkit-progress-bar{background:#2b343f;border-radius:8px}.meter::-webkit-progress-value{background:var(--accent);border-radius:8px}.meter::-moz-progress-bar{background:var(--accent);border-radius:8px}.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.modes .selected{border-color:var(--accent);color:var(--accent);background:#1a312a}.divider{border:0;border-top:1px solid var(--line);margin:14px 0}details{margin-top:12px}summary{cursor:pointer;font-size:13px;color:var(--blue)}pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0;padding:12px;background:#0f151d;border:1px solid var(--line);border-radius:8px;font-size:12px;max-height:280px;overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}th{color:var(--dim);font-size:12px;font-weight:500}.scroll{overflow-x:auto}.login{max-width:390px;margin:10vh auto}.login label{display:block}.check{display:flex!important;gap:8px;align-items:center;margin:16px 0;font-size:14px}.check input{width:18px;height:18px}.login button{width:100%}.error{color:var(--red);margin-top:12px;font-size:13px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(92vw,500px);z-index:5;background:#203129;color:#e7fff3;border:1px solid #527b65;padding:14px;border-radius:10px;box-shadow:0 10px 40px #0008;font-size:14px}.toast.error{background:#382528;color:#ffd6d6;border-color:#745054}dialog{max-width:min(94vw,420px);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}dialog::backdrop{background:#0009}dialog .actions{margin-top:18px}footer{margin:18px 0 0;text-align:center;color:var(--dim);font-size:12px}[hidden]{display:none!important}
+@media(max-width:740px){.shell{padding:12px}.columns{grid-template-columns:1fr}.card{padding:14px}.head{gap:8px}.signal{gap:6px}.tile{padding:10px}.tile strong{font-size:17px}.right button{padding:8px 11px;min-height:38px}.tabs button{font-size:13px}.kv dd,.kv dt{font-size:13px}.carrier{font-size:24px}}
+@media(max-width:380px){.shell{padding:9px}.card{padding:12px}.signal{grid-template-columns:repeat(2,minmax(0,1fr))}.head{align-items:start}.tabs button{font-size:12px}}
+/* Desktop-mode browsers on handheld screens still receive a single-column layout. */
+@media(pointer:coarse) and (orientation:portrait){.shell{max-width:740px}.columns{grid-template-columns:1fr}}
+
+/* Compact metric layout. */
+:root{--bg:#0b1118;--card:#141c26;--line:#2b3644;--text:#edf4fa;--dim:#a1b0bf;--accent:#78dfb4}
+body{font-size:16px}.shell{max-width:1120px}.head{padding-top:4px}.meta{font-size:13px}.card{padding:18px}.linehead{margin-bottom:12px}.kv dt,.kv dd{font-size:14px}.tile strong{font-size:21px}.tabs{position:sticky;top:0;z-index:2;box-shadow:0 6px 18px #0003}.signalbox{background:#101821;border:1px solid var(--line);border-radius:10px;padding:14px;margin:15px 0 2px}.signalbox .metric-top{align-items:center}.signalbox strong{font-size:24px;color:var(--accent)}.signalbox strong.warn{color:var(--warn)}.signalbox .meter{height:9px}.signalbox .sub{margin-top:7px}.sectionlabel{margin-top:18px;font-size:12px;font-weight:650;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.logview{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;max-height:380px;min-height:90px;line-height:1.5}.log-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.log-controls input,.log-controls select{width:100%}.temp-summary{display:flex;gap:12px;align-items:center;margin:12px 0 6px}.temp-summary strong{font-size:23px}.temp-summary span{font-size:12px;color:var(--dim)}.readstate{font-size:12px;color:var(--dim)}#radioFull h3{margin-top:16px;color:var(--blue)}#radioFull .kv{margin:7px 0 16px}
+@media(max-width:740px){.card{padding:15px}.shell{padding:12px}.tabs button{font-size:12px;min-height:44px}.kv dt,.kv dd{font-size:13px}.tile strong{font-size:17px}.head .right{width:100%;justify-content:flex-end}.head .right .status{margin-right:auto}.log-controls{grid-template-columns:1fr auto auto}.log-controls button{padding:9px 10px}.signalbox strong{font-size:21px}}
+@media(max-width:380px){.tabs button{font-size:11px}.card{padding:12px}.signalbox{padding:12px}.tile strong{font-size:16px}}
+/* Responsive controls. */
+.refresh-control{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:12px}.refresh-control select{width:auto;padding:8px;min-height:38px}
+.password-field{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.password-field button{width:auto}.login{margin:8vh auto;max-width:420px}.login details button{margin-top:8px}.login h2{font-size:22px}.stock-link{display:inline-block;padding:10px 0;color:var(--blue)}.kv>div{gap:8px}.kv dt{overflow-wrap:anywhere}.kv dd{font-weight:500}.tabs{overflow-x:auto}.refresh-control span{white-space:nowrap}
+@media(max-width:480px){.head .right{flex-wrap:wrap;justify-content:flex-start}.head .right .status{flex-basis:100%;margin:0}.refresh-control{flex:1}.right button{flex:0 0 auto}.login{margin:35px auto}.tabs button{padding:9px 8px}}
+@media print{body{background:white;color:black}.card{background:white;color:black;border:1px solid #ccc}.kv dt,.note,.meta,.sub,small{color:#333}.head .right,.tabs,button,dialog,.toast{display:none!important}.shell{max-width:none;padding:0}.card{break-inside:avoid}.tile{background:white;color:black}.signalbox{background:white;color:black}.kv dd{color:black}}
+/* Connection state is separate from the local dashboard connectivity. */
+.data-state{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:650;color:var(--dim);margin-top:7px}
+.data-state:before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+.data-state.up{color:#78dfb4}.data-state.up:before{animation:data-pulse 1.8s ease-out infinite}
+.data-state.down{color:#ff9999}.data-state.stale{color:var(--warn)}
+@keyframes data-pulse{0%{box-shadow:0 0 0 0 #78dfb488}75%,100%{box-shadow:0 0 0 6px #78dfb400}}
+@media(prefers-reduced-motion:reduce){.data-state.up:before{animation:none}}
+/* Project attribution and version stay out of the management header. */
+.console-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:20px 0 8px;font-size:12px;color:var(--dim)}
+.console-footer a{color:var(--dim);text-decoration:none}.console-footer a:hover,.console-footer a:focus-visible{color:var(--accent);text-decoration:underline}
+</style>
+<meta name="application-name" content="Nokia AOD311NK Console v1">
+</head>
+<body>
+<div class="shell">
+<header class="head"><div><h1>Nokia AOD311NK</h1></div><div class="right"><span id="connection" class="status">Checking session…</span><label id="refreshControl" class="refresh-control" hidden><span>Poll</span><select id="refreshInterval" aria-label="Refresh interval"><option value="1">1 sec</option><option value="3">3 sec</option><option value="5" selected>5 sec</option></select></label><button id="refresh" hidden>Refresh now</button><button id="logout" hidden>Sign out</button></div></header>
+<section class="card login" id="login" hidden>
+<h2>Sign in to your router</h2>
+<p class="note">Manage your Nokia AOD311NK locally.</p>
+<form id="loginForm">
+<label class="field" for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" value="admin" required>
+<label class="field" for="password">Password</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="current-password" maxlength="16" required><button id="togglePassword" type="button" aria-label="Show password">Show</button></div>
+<label class="check"><input id="remember" type="checkbox">Remember me for 30 days</label>
+<button class="primary" id="signin" type="submit" disabled>Checking session…</button><p id="loginError" class="error" role="alert"></p>
+</form>
+<details><summary>Forgot password?</summary><p class="note">If you have root SSH access, run the following recovery command. It resets only the dashboard password.</p><pre id="resetCommand">/bin/bash /systemrw/aod-panel/reset-password.sh</pre><button id="copyReset" type="button">Copy command</button></details>
+</section>
+<main id="panel" hidden>
+<nav class="tabs" aria-label="Console sections" role="tablist">
+<button aria-selected="true" role="tab" aria-controls="overview" data-tab="overview">Overview</button>
+<button aria-selected="false" role="tab" aria-controls="cellular" data-tab="cellular">Cellular</button>
+<button aria-selected="false" role="tab" aria-controls="network" data-tab="network">Network</button>
+<button aria-selected="false" role="tab" aria-controls="system" data-tab="system">System</button>
+<button aria-selected="false" role="tab" aria-controls="logs" data-tab="logs">Logs</button>
+</nav>
+<div id="overview" class="stack" role="tabpanel">
+<section class="card">
+<div class="summary"><div><h2 class="carrier" id="carrier">—</h2><div id="dataConnection" class="data-state" role="status">Checking data connection</div><p class="note" id="connectionInfo">Reading modem...</p></div><span id="simBadge" class="badge">—</span></div>
+<div class="signalbox"><div class="metric-top"><span>Estimated signal quality</span><strong id="strength">—</strong></div><progress id="strengthMeter" class="meter" value="0" max="100" hidden></progress><div class="sub" id="signalSource">Waiting for radio data</div></div><div class="signal" id="signal"></div>
+<dl class="kv" id="radioMain"></dl>
+<div class="linehead" style="margin-top:12px;margin-bottom:0"><small id="radioTime">Waiting for radio data</small><button data-go="cellular">Cellular settings</button></div>
+</section>
+<div class="columns">
+<section class="card"><div class="linehead"><h2>System health</h2><small id="healthTime">—</small></div>
+<div class="metric"><div class="metric-top"><span>CPU utilization</span><strong id="cpu">—</strong></div><progress id="cpuMeter" class="meter" value="0" max="100" hidden></progress></div>
+<div class="metric"><div class="metric-top"><span>RAM used</span><strong id="ram">—</strong></div><progress id="ramMeter" class="meter" value="0" max="100" hidden></progress></div>
+<dl class="kv" id="healthMain"></dl><button data-go="system" style="margin-top:10px;width:100%">System details</button>
+</section>
+<section class="card"><div class="linehead"><h2>Connection</h2><span class="badge" id="ipaBadge">—</span></div><dl class="kv" id="netMain"></dl><button data-go="network" style="margin-top:10px;width:100%">Network details</button></section>
+</div>
+<section class="card"><div class="linehead"><h2>Cellular data usage</h2><small>Modem counters</small></div><dl id="overviewUsage" class="kv"></dl><p class="note" id="overviewUsageNote">Waiting for cellular counters.</p><button data-go="network" style="width:100%">Usage details</button></section>
+</div>
+<div id="cellular" class="stack" role="tabpanel" hidden>
+<section class="card"><div class="linehead"><h2>Radio &amp; signal</h2><small id="radioDetailTime">Waiting for sample</small></div><div class="signalbox"><div class="metric-top"><span>Estimated signal quality</span><strong id="cellStrength">—</strong></div><progress id="cellStrengthMeter" class="meter" value="0" max="100" hidden></progress><div class="sub" id="cellSignalSource">Waiting for radio data</div></div><div id="cellSignal" class="signal"></div><dl id="cellOverview" class="kv"></dl><div id="radioFull"><p class="note">Waiting for modem readings...</p></div><p class="note" id="bandFoot">Band readings refresh automatically.</p><details><summary>Radio diagnostic fields</summary><pre id="radioFields"></pre></details></section>
+<div class="columns">
+<section class="card"><h2>Network mode</h2><p class="note">Select a cellular technology.</p><div class="modes" style="margin-top:12px"><button data-mode="3" disabled>5G SA</button><button data-mode="1" disabled>SA / NSA</button><button data-mode="2" disabled>5G NSA</button><button data-mode="4" disabled>4G LTE</button></div><hr class="divider"><h2>APN</h2><label class="field" for="instance">Profile</label><select id="instance"></select><label class="field" for="preset">Carrier preset</label><select id="preset"><option value="">Custom</option><option value="jionet">Jio</option><option value="airtelgprs.com">Airtel mobile</option><option value="airtelfwamdu.com">Airtel FWA</option><option value="www">Vi</option><option value="bsnlnet">BSNL</option></select><label class="field" for="apn">Access point name</label><input id="apn" spellcheck="false" autocomplete="off"><p id="apnState" class="note">—</p><button id="applyApn" class="primary" style="width:100%;margin-top:12px" disabled>Apply APN</button></section>
+<section class="card"><h2>Cellular session</h2><p id="sessionNotice" class="note">Waiting for modem session data.</p><dl id="simRows" class="kv"></dl><div class="actions" style="margin-top:12px"><button id="imei">Show IMEI</button><button data-go="logs">Radio logs</button></div><p id="imeiValue" class="note"></p><p class="note">Read-only SIM and modem details.</p></section>
+</div>
+</div>
+<div id="network" class="stack" role="tabpanel" hidden>
+<div class="columns">
+<section class="card"><h2>LAN &amp; WAN</h2><dl class="kv" id="networkRows"></dl></section>
+<section class="card"><div class="linehead"><h2>IPA acceleration</h2><span id="ipaState" class="badge">—</span></div><dl class="kv" id="ipaRows"></dl><div class="actions" style="margin-top:12px"><button id="ipaOn" disabled>Enable</button><button id="ipaOff" disabled>Disable</button><button id="relearn" disabled>Relearn clients</button></div><details><summary>Raw offload diagnostics</summary><pre id="offload"></pre></details></section>
+</div>
+<section class="card"><div class="linehead"><h2>Connected clients</h2><small id="clientCount">—</small></div><div class="scroll"><table><thead><tr><th>IPv4 / device</th><th>MAC</th><th>State</th></tr></thead><tbody id="clients"></tbody></table></div><p id="leaseNote" class="note"></p></section>
+<section class="card"><div class="linehead"><h2>Cellular data usage</h2><small id="usageTime">Waiting</small></div><dl class="kv" id="usageRows"></dl><p id="usageNote" class="note">Waiting for cellular counters.</p></section>
+</div>
+<div id="system" class="stack" role="tabpanel" hidden>
+<div class="columns">
+<section class="card"><h2>Resources</h2><dl class="kv" id="resources"></dl></section>
+<section class="card"><h2>Temperature</h2><div class="temp-summary"><div><strong id="tempAverage">—</strong></div><div><span>Average sensor temperature</span></div></div></section>
+<section class="card"><h2>Device &amp; services</h2><dl class="kv" id="services"></dl><div id="btControls" class="actions" hidden style="margin-top:10px"><button id="btOn" disabled>Bluetooth on</button><button id="btOff" disabled>Bluetooth off</button></div><div class="actions" style="margin-top:10px"><button id="ping">Test internet</button><button id="reboot" class="danger">Reboot</button></div><pre id="pingResult" hidden></pre><p class="note"><a href="https://192.168.0.1/web_whw" target="_blank" rel="noopener noreferrer">Open stock Airtel UI</a></p></section>
+</div>
+<section class="card"><h2>Dashboard password</h2><form id="changePasswordForm"><label class="field" for="currentPw">Current password</label><input type="password" id="currentPw" autocomplete="current-password" required maxlength="16"><label class="field" for="newPw">New password</label><input type="password" id="newPw" autocomplete="new-password" minlength="4" maxlength="16" required><label class="field" for="confirmPw">Confirm new password</label><input type="password" id="confirmPw" autocomplete="new-password" minlength="4" maxlength="16" required><div class="actions" style="margin-top:12px"><button class="primary" type="submit" id="changePw">Change password</button></div><p id="pwFeedback" class="error" role="status" aria-live="polite" hidden></p><p class="note">4–16 printable ASCII characters. All dashboard sessions will be signed out.</p></form></section>
+</div>
+<div id="logs" class="stack" role="tabpanel" hidden>
+<section class="card"><div class="linehead"><h2>Router logs</h2><small id="logTime">Select source</small></div><div class="log-controls"><select id="logSource" aria-label="Log source"><option value="radio">Radio collector</option><option value="ipa">IPA offload</option><option value="system">Service log</option><option value="kernel">Kernel log</option></select><button id="loadLog">Refresh</button><button id="copyLog">Copy</button></div><pre id="routerLog" class="logview">Choose a source and refresh.</pre><p class="note">Recent read-only diagnostic output. Network identifiers may appear in logs.</p></section>
+<section class="card"><div class="linehead"><h2>Dashboard activity</h2><button id="clearActivity">Clear</button></div><pre id="activity" class="logview">No activity recorded yet.</pre><button id="copyActivity" style="margin-top:10px">Copy activity</button></section>
+</div>
+</main>
+<footer class="console-footer"><a href="https://github.com/biswajr/Nokia-AOD311NK-Console" target="_blank" rel="noopener noreferrer">Nokia AOD311NK Console</a><span aria-hidden="true">·</span><span>v1.0.0</span></footer>
+</div>
+<div id="toast" role="status" class="toast" hidden></div>
+<dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p class="note" id="confirmBody"></p><div class="actions"><button value="cancel" autofocus>Cancel</button><button value="ok" class="primary">Continue</button></div></form></dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modes={1:'5G SA / NSA',2:'5G NSA',3:'5G SA',4:'4G LTE'};
+let refreshMs=5000;
+let tab='overview',active=false,working=false,generation=0,statusData=null,netData=null,radioData=null,healthData=null,cpuPrev=null,percorePrev=null,last={},timer,hideTimer,tickBusy=false,apnDirty=false,toastTimer,activity=[],lastErrors={},retryAt={},fresh={},slowBusy=false,authChanging=false,sessionPrevious={},statusEpoch=0;
+const show=(id,v)=>$(id).hidden=!v, set=(id,v)=>$(id).textContent=v==null||v===''?'Unavailable':String(v);
+const concise=v=>v===undefined||v===null||v===''?'Unavailable':String(v);
+const bool=v=>v===true||v==='true'?'Enabled':v===false||v==='false'?'Disabled':'Unavailable';
+const num=v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))?Number(v):null;
+function rows(id,items){const root=$(id);root.replaceChildren();for(const [key,val] of items){const item=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=concise(val);item.append(dt,dd);root.append(item)}}
+function badge(id,v,style=''){set(id,v);$(id).className='badge '+style}
+function connection(v,style=''){set('connection',v);$('connection').className='status '+style}
+function toast(v,error=false){set('toast',v);$('toast').className='toast'+(error?' error':'');show('toast',true);clearTimeout(toastTimer);toastTimer=setTimeout(()=>show('toast',false),6500)}
+function duration(seconds){const n=num(seconds);if(n===null)return 'Unavailable';const s=Math.floor(n);return [Math.floor(s/86400)+'d',Math.floor(s%86400/3600)+'h',Math.floor(s%3600/60)+'m',s%60+'s'].slice(s>=86400?0:s>=3600?1:2).join(' ')}
+function bytes(v){if(num(v)===null||v<0)return 'Unavailable';let n=Number(v),i=0;while(n>=1024&&i<4){i++;n/=1024}return n.toFixed(i?1:0)+' '+['B','KiB','MiB','GiB','TiB'][i]}
+function range(v,min,max,unit){const n=num(v);return n!==null&&n>=min&&n<=max?n+' '+unit:null}
+function pct(id,v){show(id,v!==null);if(v!==null)$(id).value=v}
+function stamp(){return new Date().toLocaleTimeString()}
+function record(text,kind='info'){activity.unshift(stamp()+'  ['+kind.toUpperCase()+'] '+String(text).slice(0,300));activity=activity.slice(0,80);set('activity',activity.join('\n'))}
+function errorLog(action,message){if(lastErrors[action]!==message){record(action+': '+message,'error');lastErrors[action]=message}}
+function clearLogError(action){if(lastErrors[action]){record(action+' recovered');delete lastErrors[action]}}
+async function copied(id){try{await navigator.clipboard.writeText($(id).textContent);toast('Copied')}catch{toast('Select the output and copy it manually.',true)}}
+
+async function apiOnce(action,fields={}){const g=generation,c=new AbortController(),t=setTimeout(()=>c.abort(),62000);try{const r=await fetch('/aod-panel-api.cgi',{method:'POST',headers:{'Content-Type':'application/json','X-ODU-Request':'1'},credentials:'same-origin',body:JSON.stringify({action,...fields}),cache:'no-store',signal:c.signal});const raw=await r.text();let j;try{j=JSON.parse(raw)}catch{throw Error('Router returned '+(raw.trim()?'invalid JSON':'an empty response')+' (HTTP '+r.status+') for '+action)}if(!j||typeof j!=='object')throw Error('Invalid router response for '+action);if(r.status===401&&action!=='login'){if(g===generation&&(!authChanging||action==='password_change'))signout();throw Error(j.error||'Sign in required')}if(!r.ok||!j.ok){const err=Error(j.error||'Device request failed');err.status=r.status;throw err}return j}finally{clearTimeout(t)}}
+const reading=new Set(['session','radio','health','status','details','cellular_usage','logs','refresh_interval']);
+async function api(action,fields={}){
+ const retry=reading.has(action)&&!(action==='refresh_interval'&&'seconds' in fields);
+ for(let i=0;;i++){try{return await apiOnce(action,fields)}catch(e){if(!retry||i>=2||![409,503].includes(e.status))throw e;await new Promise(r=>setTimeout(r,600*(i+1)))}}
+}
+function conceal(){clearTimeout(hideTimer);$('imeiValue').textContent='';set('imei','Show IMEI')}
+function signout(){generation++;active=false;statusData=netData=radioData=healthData=cpuPrev=percorePrev=null;last={};retryAt={};fresh={};sessionPrevious={};statusEpoch++;lastErrors={};activity=[];apnDirty=false;clearTimeout(timer);$('activity').textContent='No activity recorded yet.';$('routerLog').textContent='Choose a source and refresh.';for(const id of ['signal','cellSignal','cellOverview','radioMain','radioFull','healthMain','netMain','networkRows','clients','ipaRows','resources','services','simRows','usageRows','overviewUsage'])$(id).replaceChildren();set('dataConnection','Checking data connection');$('dataConnection').className='data-state';set('usageTime','Waiting');show('btControls',false);for(const id of ['currentPw','newPw','confirmPw'])$(id).value='';conceal();$('password').value='';show('panel',false);show('login',true);show('refresh',false);show('refreshControl',false);show('logout',false);connection('Locked');for(const id of ['pingResult','offload']){set(id,'');if(id!=='offload')show(id,false)}}
+function openPanel(){active=true;show('panel',true);show('login',false);show('refresh',true);show('refreshControl',true);show('logout',true);switchTab(location.hash.slice(1)||'overview',false)}
+function switchTab(next,refresh=true){if(!['overview','cellular','network','system','logs'].includes(next))next='overview';tab=next;for(const el of document.querySelectorAll('[data-tab]')){const selected=el.dataset.tab===tab;el.setAttribute('aria-selected',String(selected));show(el.dataset.tab,selected)}if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);conceal();if(refresh&&active){window.scrollTo(0,0);if(next==='logs')last.logs=0;queue(30)}}
+function validBand(v){return v!==null&&v!==undefined&&!['','0','-1','-32768','unknown','n/a','NA'].includes(String(v))?String(v):null}
+function signalTiles(id,c){const root=$(id);root.replaceChildren();const readings=[['RSRP',range(c.RSRP,-160,-20,'dBm')],['RSRQ',range(c.RSRQ,-60,0,'dB')],[c.SINR!=null?'SINR':'SNR',range(c.SINR??c.SNR,-50,100,'dB')]];for(const [k,v] of readings){const item=document.createElement('div'),label=document.createElement('span'),value=document.createElement('strong');item.className='tile';label.textContent=k;value.textContent=v||'—';item.append(label,value);root.append(item)}}
+function signalQuality(r){const v=num(r);return v!==null&&v>=-160&&v<=-20?Math.max(0,Math.min(100,Math.round((v+120)*2.5))):null}
+function radioAge(d){if(d.sample==null)return 'Waiting for first sample';const base=num(d.age),age=base===null?null:base+(d._received?Math.max(0,(Date.now()-d._received)/1000):0);if(age===null||age<0)return 'Sample time unavailable';return age<45?'Live sample · '+Math.floor(age)+'s ago':'Stale sample · '+duration(age)+' ago'}
+function renderRadio(d,updateLog=true){radioData=d;const cells=d.cells||[],c=cells.find(x=>signalQuality(x.RSRP)!==null)||cells[0]||{},extra=cells.find(x=>x.tech==='Serving-cell API')||{},band=validBand(c.Band)||validBand(d.band)||validBand(extra.Band);
+ const quality=signalQuality(c.RSRP),level=quality===null?null:'≈ '+quality+'%',power=range(c.RSRP,-160,-20,'dBm');
+ for(const [id,meter,desc] of [['strength','strengthMeter','signalSource'],['cellStrength','cellStrengthMeter','cellSignalSource']]){
+  set(id,level||'—');$(id).className=quality!==null&&quality<30?'warn':'';pct(meter,quality);
+  set(desc,quality===null?(String(d.state).toLowerCase()==='down'?'Cellular interface down · No valid signal. ':'No valid RSRP reported. ')+radioAge(d):power+' · Estimate from RSRP (−120 to −80 dBm). '+radioAge(d))
+ }
+ signalTiles('signal',c);signalTiles('cellSignal',c);
+ rows('radioMain',[['Reported band',band],['Radio technology',c.tech],['PCI',c.PCI??extra.PCI],['NR / LTE ARFCN',c.ARFCN??extra.ARFCN],['Cell ID',c.CellID],['Interface state',d.state]]);
+ rows('cellOverview',[['Carrier',statusData?.network?.Name||statusData?.network?.NetworkName],['Network ID / PLMN',d.net||statusData?.network?.PLMN],['Configured mode',modes[statusData?.mode?.AccessModeNo]],['Reported radio',c.tech],['Current band (reported)',band],['Interface state',d.state],['Modem signal index',c.Level],['PCI',c.PCI],['ARFCN',c.ARFCN]]);
+ const full=$('radioFull');full.replaceChildren();
+ const entries=cells.length?cells:[{}];
+ for(const cell of entries){const h=document.createElement('h3'),dl=document.createElement('dl');h.textContent=cell.tech||'Radio measurements';dl.className='kv';
+  const items=[['Band',validBand(cell.Band)||(cell===c?band:null)],['RSRP',range(cell.RSRP,-160,-20,'dBm')],['RSRQ',range(cell.RSRQ,-60,0,'dB')],['RSSI',range(cell.RSSI,-150,-1,'dBm')],['SNR',range(cell.SNR,-50,100,'dB')],['SINR',range(cell.SINR,-50,100,'dB')],['PCI',num(cell.PCI)!==null&&num(cell.PCI)>=0?cell.PCI:null],[cell.tech==='5G NR'?'NR-ARFCN':cell.tech==='LTE'?'EARFCN':'ARFCN',cell.ARFCN],['Cell ID',cell.CellID],['Tracking area / TAC',cell.TAC],['MIMO rank',num(cell.Rank)>0?cell.Rank:null],['Modem signal index',cell.Level],['Frequency range',String(cell.FR)==='1'?'FR1':String(cell.FR)==='2'?'FR2':null],['Bandwidth (reported)',cell.Bandwidth],['TX power (reported)',cell.TxPower]];
+  const missing=[];for(const [key,val] of items){if(val===null||val===undefined||val===''){missing.push(key);continue}const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=key;dd.textContent=concise(val);div.append(dt,dd);dl.append(div)}full.append(h);if(dl.children.length)full.append(dl);if(missing.length){const p=document.createElement('p');p.className='note';p.textContent='Not reported: '+missing.join(', ');full.append(p)}
+ }
+ set('bandFoot','Radio source: '+(d.source||'Unavailable')+' · '+(d.collector==='running'?'Auto-refresh active':d.collector==='stopped'?'Collector stopped':'Collector starting')+'. Polling delay '+(refreshMs/1000)+'s after each sample. SNR and SINR are displayed separately. Unreported readings remain unavailable.');
+ set('radioFields',(d.fields||[]).join('\n')||'No serving-stat fields reported');set('radioTime',radioAge(d));set('radioDetailTime',radioAge(d));renderSession();renderDataState();
+ if(!updateLog)return;
+ if(d.collector==='stopped')errorLog('radio','Collector stopped. Last sample may be stale.');
+ else if(num(d.age)>45)errorLog('radio','Radio sample is stale; waiting for collector.');
+ else if(d.sample!=null)clearLogError('radio')
+}
+function temp(v){return num(v)===null?'Unavailable':Number(v).toFixed(1)+' °C'}
+function renderSession(){
+ const d=statusData||{},r=radioData||{},missing=[],stale=[];
+ const source=k=>{if(d[k]!=null){sessionPrevious[k]=d[k];return d[k]}if(sessionPrevious[k]!=null){stale.push(k);return sessionPrevious[k]}missing.push(k);return null};
+ const n=source('network')||{},apns=source('apns')||[],a=apns.find(x=>x.ConnectionState===true)||apns[0]||{},m=source('mode')||{},sim=source('sim')||{},w=d.wanInfo||{};
+ const items=[['SIM type',sim.SIMType],['SIM state',sim.SIMStatus],['Carrier',n.Name||n.NetworkName],['PLMN',n.PLMN||r.net||((n.MCC!=null&&n.MNC!=null)?String(n.MCC)+String(n.MNC):null)],['Registration (reported)',n.RegistrationStatus],['Cellular interface',r.state],['Roaming (reported)',n.RoamingStatus==null?null:typeof n.RoamingStatus==='boolean'?(n.RoamingStatus?'Yes':'No'):n.RoamingStatus],['Configured mode',modes[m.AccessModeNo]||m.AccessModeBrief],['Network slicing',m.NetworkSlicingEnable==null?null:bool(m.NetworkSlicingEnable)],['APN',a.AccessPointName],['Data call',a.ConnectionState===true?'Connected':a.ConnectionState===false?'Disconnected':null],['Work mode',a.WorkMode],['IPv4 address',a.IPv4Address],['IPv6 address',a.IPv6Address],['DNS IPv4',a.DNSAddressV4],['DNS IPv6',a.DNSAddressV6],['WAN interface',w.interface],['Interface MTU',num(w.mtu)>0?w.mtu+' bytes':null],['Route MTU',num(w.routeMtu)>0?w.routeMtu+' bytes':null],['APN MTU override',num(a.MTUSize)>0?a.MTUSize+' bytes':null],['Average sensor temperature',healthData?.temperature?.average!=null?temp(healthData.temperature.average):null],['Modem sensor average',healthData?.temperature?.modem!=null?temp(healthData.temperature.modem):null]];
+ rows('simRows',items.filter(([k,v])=>v!=null&&v!==''&&v!=='Unavailable'&&v!=='failed'));
+ const notes=[];if(!statusData)notes.push('Waiting for session data');if(stale.length)notes.push('Last known values: '+stale.join(', '));if(missing.length&&statusData)notes.push('Firmware did not return: '+missing.join(', '));if(d._cacheAge>0)notes.push('Cached '+d._cacheAge+'s ago');if(lastErrors.status)notes.push('Status update delayed');if(n.RoamingStatus==null&&statusData)notes.push('Roaming not reported');set('sessionNotice',notes.join(' · ')||'Session data from modem');
+}
+function cpuLoad(curr,prev){if(!prev||!curr||prev.length!==curr.length||!curr.every((v,i)=>v>=prev[i]))return null;const d=curr.map((v,i)=>v-prev[i]),total=d.reduce((a,b)=>a+b,0);return total>0?Math.max(0,Math.min(100,100*(total-(d[3]||0)-(d[4]||0))/total)):null}
+function renderHealth(d){healthData=d;const curr=d.cpu||[],prev=cpuPrev;const usage=cpuLoad(curr,prev);cpuPrev=curr;const cores=(d.percore||[]).map(x=>[x.core,cpuLoad(x.ticks,percorePrev?.find(v=>v.core===x.core)?.ticks)]);percorePrev=d.percore||[];
+ const m=d.mem||{},total=num(m.MemTotal),avail=num(m.MemAvailable),used=total!==null&&avail!==null?Math.max(0,total-avail):null;
+ const ramPct=total>0&&used!==null?100*used/total:null;
+ set('cpu',usage===null?'Sampling…':usage.toFixed(0)+'%');pct('cpuMeter',usage);
+ set('ram',used!==null?bytes(used*1024)+' / '+bytes(total*1024):'Unavailable');pct('ramMeter',ramPct);
+ set('healthTime',stamp());rows('healthMain',[['Uptime',duration(d.uptime)],['Load · 1 / 5 / 15 min',(d.load||[]).join(' / ')],['CPU cores',d.cores],['Avg sensor temperature',temp(d.temperature?.average)]]);
+ const disk=d.disk||[],swapTotal=num(m.SwapTotal),swapFree=num(m.SwapFree);
+ rows('resources',[['CPU utilization',usage===null?'Sampling…':usage.toFixed(1)+'%'],['CPU cores',d.cores],['Per-core load',cores.filter(x=>x[1]!==null).map(x=>x[0]+': '+x[1].toFixed(0)+'%').join(' · ')],['CPU frequency',(d.clocks||[]).map(x=>x.core+': '+x.mhz.toFixed(0)+' MHz').join(' · ')],['Load (1 / 5 / 15 min)',(d.load||[]).join(' / ')],['RAM total',total!==null?bytes(total*1024):null],['RAM used',used!==null?bytes(used*1024):null],['RAM available',avail!==null?bytes(avail*1024):null],['RAM free',num(m.MemFree)!==null?bytes(m.MemFree*1024):null],['Buffers / cache',num(m.Buffers)!==null&&num(m.Cached)!==null?bytes((m.Buffers+m.Cached)*1024):null],['Swap used / total',swapTotal!==null&&swapFree!==null?bytes((swapTotal-swapFree)*1024)+' / '+bytes(swapTotal*1024):null],['Persistent storage free',disk.length===3?bytes(disk[2]*1024)+' / '+bytes(disk[0]*1024):null],['Uptime',duration(d.uptime)],['Router time',d.date]]);
+ set('tempAverage',temp(d.temperature?.average));renderSession();
+}
+function renderStatus(d){statusData=d;const apns=d.apns||[],raw=d.offload||'',on=/offload:\s*enabled/i.test(raw),off=/offload:\s*off/i.test(raw),pump=(raw.match(/\bpump\s+([YN])/i)||[])[1],daemon=(raw.match(/daemon\s+(active|inactive)/i)||[])[1],methods=d.methods||[];
+ set('carrier',d.network?.Name||d.network?.NetworkName||'Mobile network');set('connectionInfo',[modes[d.mode?.AccessModeNo]||d.mode?.AccessModeBrief,(apns.find(a=>a.ConnectionState===true)||apns[0])?.AccessPointName].filter(Boolean).join(' · ')||'Connection information unavailable');badge('simBadge',d.sim?.SIMStatus||'Unknown',d.sim?.SIMStatus==='Valid'?'good':'warn');
+ const route=(raw.match(/^routing:\s*(.+)$/mi)||[])[1],guard=(raw.match(/guard\s+(ok|missing)/i)||[])[1],eo=(raw.match(/^EoGRE:\s*(.*)$/mi)||[])[1],noWan=/^wan:\s*none\b/mi.test(raw);
+ const healthy=on&&daemon==='active'&&String(route).trim().toLowerCase()==='ok'&&guard==='ok'&&!noWan;
+ const state=healthy?'Active':on?(noWan?'Waiting for WAN':daemon==='inactive'||guard==='missing'||(route&&String(route).trim().toLowerCase()!=='ok')?'Needs attention':'Enabled · checking'):off?'Disabled':'Unknown';
+ badge('ipaBadge','IPA '+state.toLowerCase(),healthy?'good':on?'warn':'');badge('ipaState',state,healthy?'good':on?'warn':'');
+ const eoProfile=eo?.match(/carrier profile=(true|false)/i)?.[1],tap=eo?.match(/br_gre tap=(\w+)/i)?.[1];
+ rows('ipaRows',[['Offload daemon',daemon==='active'?'Running':daemon==='inactive'?'Stopped':null],['Data pump',pump==='Y'?'On':pump==='N'?'Off':null],['Boot protection',d.bootcount==='0'?'Clear':d.bootcount],['LAN routing',route?.trim().toLowerCase()==='ok'?'Ready':route],['Untagged LAN guard',guard==='ok'?'Protected':guard==='missing'?'Missing':null],['Carrier EoGRE tunnel',eoProfile==='false'?'Disabled':eoProfile==='true'?'Enabled':eo],...(tap?[['GRE tap',tap==='absent'?'Absent':tap==='down'?'Down':tap==='up'?'Up':tap]]:[])]);
+ renderDataState();
+
+ set('offload',raw);$('ipaOn').disabled=!on&&!off||on;$('ipaOff').disabled=!on;$('relearn').disabled=!on;
+ for(const b of document.querySelectorAll('[data-mode]')){b.disabled=!methods.includes('SetCellularAccessConfig')||!d.mode;b.classList.toggle('selected',Number(b.dataset.mode)===d.mode?.AccessModeNo)}
+ if(!apnDirty){const chosen=$('instance').value;$('instance').replaceChildren();for(const a of apns){let o=document.createElement('option');o.value=a.APNInstanceID;o.textContent='Profile '+a.APNInstanceID+' · '+a.AccessPointName;$('instance').append(o)}if(apns.some(x=>String(x.APNInstanceID)===chosen))$('instance').value=chosen;updateAPN()}
+ $('applyApn').disabled=!apns.length||!methods.includes('ModifyAPN');renderServices();renderNetMain();renderSession();if(radioData){renderRadio(radioData,false);if(lastErrors.radio){set('radioTime','Last sample · retrying');set('radioDetailTime','Last sample · retrying')}}
+}
+function updateAPN(){const a=(statusData?.apns||[]).find(x=>String(x.APNInstanceID)===$('instance').value);$('apn').value=a?.AccessPointName||'';$('preset').value=['jionet','airtelgprs.com','airtelfwamdu.com','www','bsnlnet'].includes($('apn').value)?$('apn').value:'';set('apnState',a?[a.ConnectionState===true?'Connected':a.ConnectionState===false?'Disconnected':'State unknown',a.IPv4?'IPv4':null,a.IPv6?'IPv6':null,a.WorkMode].filter(Boolean).join(' · '):'No APN profile available')}
+function listen(d,ports){return d?.sockets?.split('\n').filter(x=>ports.includes(Number(x.split(':').pop()))).join('\n')||'No listener detected'}
+function renderNetMain(){if(!netData)return;rows('netMain',[['LAN IP',netData.lan],['Ethernet ports',netData.ports],['WAN',netData.wan],['Clients seen',clientMap(netData).size]])}
+function bluetoothState(v){return ({yes:'Controller on',no:'Controller off',blocked:'Radio blocked',unblocked:'Radio unblocked',hardblocked:'Radio hard-blocked'})[v]||'Unavailable on this firmware'}
+function renderServices(){if(!statusData&&!netData)return;rows('services',[['Device model','Nokia AOD311NK'],['Web build',statusData?.build],['Kernel',statusData?.kernel],['Architecture',statusData?.architecture],['Operator ID',statusData?.operator],['Root SSH service',statusData?.ssh],['SSH listeners',netData?listen(netData,[22,2222]):null],['Telnet listeners',netData?listen(netData,[23,2323]):null],['Superadmin flag',bool(statusData?.superadmin)],['Bluetooth',bluetoothState(netData?.bt)]].filter(x=>x[0]!=='Bluetooth'||['yes','no','blocked','unblocked','hardblocked'].includes(netData?.bt)));const bt=netData?.bt,can=['yes','no','blocked','unblocked'].includes(bt);show('btControls',can);$('btOn').disabled=!can||['yes','unblocked'].includes(bt);$('btOff').disabled=!can||['no','blocked'].includes(bt)}
+function clientMap(d){const h=new Map();for(const l of (d.leases||'').split('\n').filter(Boolean)){let [ip,mac,name]=l.split(' ');h.set(ip,[ip,name==='*'?'':name,mac,'Lease'])}for(const l of (d.peers||'').split('\n').filter(Boolean)){const [ip,mac,state]=l.split(' ');h.set(ip,[ip,h.get(ip)?.[2]?.toLowerCase()===mac.toLowerCase()?h.get(ip)[1]:'',mac,state])}return h}
+function renderNet(d){netData=d;renderNetMain();renderServices();rows('networkRows',[['LAN',d.lan],['WAN addresses',d.wan],['Ethernet port link',d.ports],['IPv4 default route',d.routes],['IPv6 default route',d.routes6],['DHCP server',d.dhcp||'No listener detected']]);
+ const h=clientMap(d);set('clientCount',h.size+' seen');$('clients').replaceChildren();for(const [ip,name,mac,state] of h.values()){let tr=document.createElement('tr');for(const x of [ip+(name?'\n'+name:''),mac,state]){let td=document.createElement('td');td.textContent=x;td.style.whiteSpace='pre-line';tr.append(td)}$('clients').append(tr)}set('leaseNote',h.size?(d.src?'DHCP leases and ARP neighbors.':'IPv4 neighbors only.'):'No clients reported.');
+}
+function renderUsage(u){
+ if(!u.available){rows('overviewUsage',[['Cellular total',null]]);rows('usageRows',[['Download',null],['Upload',null]]);set('overviewUsageNote',u.note||'Waiting for cellular counters');set('usageNote',u.note||'No cellular counters reported');set('usageTime','Unavailable');return}
+ const days=u.days||{},today=days[u.today]||[0,0],month=[0,0];
+ for(const [k,v] of Object.entries(days))if(k.slice(0,7)===(u.today||'').slice(0,7)){month[0]+=v[0];month[1]+=v[1]}
+ rows('overviewUsage',[['Cellular total',bytes(u.rx+u.tx)],['Today (tracked)',bytes(today[0]+today[1])],['This month (tracked)',bytes(month[0]+month[1])]]);
+ rows('usageRows',[['Download · modem counter',bytes(u.rx)],['Upload · modem counter',bytes(u.tx)],['Combined modem counters',bytes(u.rx+u.tx)],['Today · tracked download / upload',bytes(today[0])+' / '+bytes(today[1])],['This month · tracked download / upload',bytes(month[0])+' / '+bytes(month[1])],['Tracking since',u.since]]);
+ set('overviewUsageNote','Native cellular counters · since counter reset.'+(u.age>90?' Last sample is stale.':''));
+ set('usageTime',u.age>90?'Stale sample':'Updated '+Math.floor(u.age)+'s ago');
+ set('usageNote','Calendar totals track modem counter increases since '+u.since+'. Not carrier billing totals. Reconnects, resets, downtime and midnight sampling can cause gaps.'+(u.gaps>0?' Detected counter discontinuities: '+u.gaps+'.':''))
+}
+function renderDataState(){
+ const r=radioData||{},d=statusData||{},apns=d.apns||[];
+ const age=num(r.age),actualAge=age===null?null:age+(r._received?Math.max(0,(Date.now()-r._received)/1000):0);
+ const statusAge=(d._cacheAge??0)+(d._received?Math.max(0,(Date.now()-d._received)/1000):0);
+ const state=String(r.state||'').toLowerCase(),up=apns.some(a=>a.ConnectionState===true),down=apns.length>0&&apns.every(a=>a.ConnectionState===false);
+ let label='Checking data connection',style='';
+ if(actualAge!==null&&actualAge<=45&&state==='down'){label='Data disconnected';style='down'}
+ else if(up&&!lastErrors.status&&statusAge<=60&&(state!=='down'||actualAge===null||actualAge>45)){label='Data connected';style='up'}
+ else if(down&&!lastErrors.status&&statusAge<=60){label='Data disconnected';style='down'}
+ else if(actualAge!==null&&actualAge>45||lastErrors.status||statusAge>60){label='Data status stale';style='stale'}
+ else if(state==='up'){label='Cellular interface up · checking data';style=''}
+ set('dataConnection',label);$('dataConnection').className='data-state '+style;
+}
+const renderers={status:renderStatus,health:renderHealth,radio:renderRadio,details:renderNet,cellular_usage:renderUsage};
+async function read(kind){
+ const g=generation,epoch=statusEpoch,force=!!fresh[kind];delete fresh[kind];
+ try{const r=await api(kind,force?{fresh:true}:{});if(g===generation&&active&&epoch===statusEpoch){
+   if(kind!=='radio')clearLogError(kind);
+   if(!r.data||typeof r.data!=='object')throw Error('No data returned');
+   renderers[kind](kind==='status'?{...r.data,_cacheAge:r.cacheAge||0,_received:Date.now()}:kind==='radio'?{...r.data,_received:Date.now()}:r.data);
+   last[kind]=Date.now();delete retryAt[kind];connection(Object.keys(lastErrors).length?'Online · retrying':'Local online',Object.keys(lastErrors).length?'warn':'good');
+ }}catch(e){if(g===generation&&active&&epoch===statusEpoch){retryAt[kind]=Date.now()+5000;errorLog(kind,e.message);connection('Update delayed','warn');if(kind==='radio'){set('radioTime',radioData?'Last sample · retrying':'Waiting for radio · retrying');set('radioDetailTime',radioData?'Last sample · retrying':'Waiting for radio · retrying')}if(kind==='cellular_usage'){set('usageTime','Last sample · retrying');set('overviewUsageNote','Last sample · retrying')}if(kind==='health')set('healthTime',healthData?'Last sample · retrying':'Waiting · retrying');if(kind==='status')renderSession();if(kind==='status'||kind==='radio')renderDataState()}}
+}
+async function loadLogs(){const src=$('logSource').value||'radio',g=generation;try{const r=await api('logs',{source:src});if(g!==generation||!active||($('logSource').value||'radio')!==src)return;set('routerLog',r.data.output);set('logTime',r.data.source+' · '+r.data.sampled);last.logs=Date.now();clearLogError('logs')}catch(e){if(g===generation&&active){set('routerLog',e.message);set('logTime','Log read failed');errorLog('logs',e.message);last.logs=Date.now()}}}
+function queue(delay=500){clearTimeout(timer);if(active&&!document.hidden)timer=setTimeout(tick,delay)}
+async function tick(){if(!active||document.hidden)return;if(working||tickBusy){queue(800);return}tickBusy=true;
+ const now=Date.now(),g=generation;
+ const intervals={health:refreshMs,radio:refreshMs,status:45000,details:30000,cellular_usage:15000};
+ const due=k=>(!retryAt[k]||Date.now()>=retryAt[k])&&(fresh[k]||!last[k]||Date.now()-last[k]>=intervals[k]);
+ try{
+  if(tab==='logs'&&(!last.logs||now-last.logs>=20000))await loadLogs();
+  else {
+   const slow=tab==='overview'?['cellular_usage','status','details']:tab==='cellular'?['status']:tab==='network'?['cellular_usage','details','status']:['details','status'];
+   if(!slowBusy&&slow.some(due)){slowBusy=true;(async()=>{try{for(const k of slow){if(!active||working||document.hidden||g!==generation)break;if(due(k))await read(k)}}finally{slowBusy=false;queue(30)}})()}
+   const fast=tab==='overview'||tab==='cellular'?['radio','health']:tab==='system'?['health']:[];
+   for(const k of fast){if(!active||working||document.hidden||g!==generation)break;if(due(k))await read(k)}
+  }
+ }finally{tickBusy=false;queue(Math.min(refreshMs,1000))}
+}
+async function confirmAction(title,desc){const d=$('confirm');set('confirmTitle',title);set('confirmBody',desc);d.returnValue='cancel';return new Promise(resolve=>{d.addEventListener('close',()=>resolve(d.returnValue==='ok'),{once:true});d.showModal()})}
+async function operate(fn){if(working||!active)return;working=true;$('refreshInterval').disabled=true;clearTimeout(timer);try{while(tickBusy&&active)await new Promise(r=>setTimeout(r,100));if(!active)return;connection('Working…');await fn();if(active)connection('Local online','good')}catch(e){if(active){connection('Check result','warn');record(e.message,'error');toast(e.message,true)}}finally{working=false;$('refreshInterval').disabled=false;queue(50)}}
+async function change(action,fields,title,desc){if(!active||working)return;if(!await confirmAction(title,desc))return;await operate(async()=>{const r=await api(action,fields);toast(r.message||'Request accepted');record(action+': '+(r.message||'Accepted'));if(action==='reboot'){connection('Rebooting','warn');last={};return}if(action==='apn')apnDirty=false;statusEpoch++;last={};retryAt={};fresh={status:true,details:true}})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>switchTab(b.dataset.go));window.addEventListener('hashchange',()=>switchTab(location.hash.slice(1)));
+function applyAuthInterval(r){if([1,3,5].includes(r.interval)){refreshMs=r.interval*1000;$('refreshInterval').value=String(r.interval)}}
+$('refreshInterval').onchange=()=>{const seconds=Number($('refreshInterval').value);if(![1,3,5].includes(seconds))return;if(working){$('refreshInterval').value=String(refreshMs/1000);return}operate(async()=>{try{await api('refresh_interval',{seconds});refreshMs=seconds*1000;last.radio=last.health=0;retryAt.radio=retryAt.health=0;toast('Refresh interval saved')}catch(e){$('refreshInterval').value=String(refreshMs/1000);throw e}})};
+$('togglePassword').onclick=()=>{const showPw=$('password').type==='password';$('password').type=showPw?'text':'password';set('togglePassword',showPw?'Hide':'Show');$('togglePassword').setAttribute('aria-label',showPw?'Hide password':'Show password')};
+$('copyReset').onclick=()=>copied('resetCommand');
+$('changePasswordForm').onsubmit=async e=>{
+ e.preventDefault();if(working||!active)return;
+ const current=$('currentPw').value,replacement=$('newPw').value;
+ const feedback=(msg,err=true)=>{set('pwFeedback',msg);$('pwFeedback').className=err?'error':'note';show('pwFeedback',true)};
+ if(!/^[ -~]{4,16}$/.test(current))return feedback('Enter your existing password.');
+ if(!/^[ -~]{4,16}$/.test(replacement))return feedback('New password must contain 4–16 printable ASCII characters.');
+ if(replacement!==$('confirmPw').value)return feedback('New passwords do not match.');
+ working=true;authChanging=true;clearTimeout(timer);$('changePw').disabled=true;set('changePw','Changing password…');feedback('Verifying and saving password…',false);
+ try{
+   // Authentication is independent of outstanding read-only telemetry.
+   await api('password_change',{current:btoa(current),replacement:btoa(replacement)});
+   signout();show('pwFeedback',false);set('loginError','Password changed. Sign in with your new password.');$('loginError').className='note';toast('Password changed');
+ }catch(e){if(active)feedback(e.message);else{set('loginError',e.message);$('loginError').className='error'}}
+ finally{authChanging=false;working=false;$('changePw').disabled=false;set('changePw','Change password');queue(50)}
+};
+$('refresh').onclick=()=>{last={};retryAt={};fresh={status:true,details:true,cellular_usage:true};record('Manual refresh');connection('Refreshing…');queue(15)};$('logout').onclick=()=>operate(async()=>{await api('logout');signout()});
+$('instance').onchange=()=>{apnDirty=true;updateAPN()};$('preset').onchange=()=>{apnDirty=true;if($('preset').value)$('apn').value=$('preset').value};$('apn').oninput=()=>{apnDirty=true};
+$('applyApn').onclick=()=>{const apn=$('apn').value.trim(),instance=Number($('instance').value);if(!/^[A-Za-z0-9._-]{1,100}$/.test(apn)||!Number.isInteger(instance)||instance<=0)return toast('Enter a valid profile and APN.',true);change('apn',{apn,instance},'Apply APN?','Set '+apn+'. The mobile connection may reconnect.')};
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>change('mode',{mode:Number(b.dataset.mode)},'Change network mode?','Select '+modes[b.dataset.mode]+'. The modem may disconnect briefly.');
+$('imei').onclick=()=>{if($('imeiValue').textContent)return conceal();operate(async()=>{const r=await api('imei');if(document.hidden||tab!=='cellular')return;set('imeiValue',r.data.imei);set('imei','Hide IMEI');hideTimer=setTimeout(conceal,15000)})};
+$('ipaOn').onclick=()=>change('ipa',{value:'on'},'Enable IPA?','Apply the installed FullSpeed offload.');$('ipaOff').onclick=()=>change('ipa',{value:'off'},'Disable IPA?','Untagged LAN access may be interrupted. Keep tagged VLAN 1999 access available.');$('relearn').onclick=()=>change('ipa',{value:'relearn'},'Relearn clients?','Refresh hardware client entries.');
+$('btOn').onclick=()=>change('bluetooth',{value:'on'},'Enable Bluetooth?','Enable the detected controller.');$('btOff').onclick=()=>change('bluetooth',{value:'off'},'Disable Bluetooth?','Disable the detected controller.');
+$('reboot').onclick=()=>change('reboot',{confirm:'REBOOT'},'Reboot router?','All network connections will drop temporarily.');
+$('ping').onclick=()=>operate(async()=>{const r=await api('ping');set('pingResult',r.data.output);show('pingResult',true);record(r.data.reachable?'Internet ping succeeded':'Internet ping failed',r.data.reachable?'info':'warn');toast(r.data.reachable?'Ping succeeded':'Ping failed',!r.data.reachable)});
+$('loadLog').onclick=()=>operate(loadLogs);$('logSource').onchange=()=>{last.logs=0;queue(20)};$('copyLog').onclick=()=>copied('routerLog');$('copyActivity').onclick=()=>copied('activity');$('clearActivity').onclick=()=>{activity=[];$('activity').textContent='Activity cleared.'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer)}else queue(20)});
+$('loginForm').onsubmit=async e=>{e.preventDefault();if(working)return;working=true;$('loginError').textContent='';$('loginError').className='error';$('signin').disabled=true;set('signin','Signing in…');try{const p=$('password').value;if(!/^[ -~]{4,16}$/.test(p))throw Error('Enter your dashboard password.');const auth=await api('login',{username:$('username').value.trim(),credential:btoa(p),remember:$('remember').checked});$('password').value='';applyAuthInterval(auth);openPanel();connection('Local online','good');record('Dashboard signed in');queue(5)}catch(e){set('loginError',e.message)}finally{working=false;$('signin').disabled=false;set('signin','Sign in')}};
+(async()=>{working=true;$('signin').disabled=true;try{const auth=await api('session');applyAuthInterval(auth);openPanel();connection('Local online','good');record('Dashboard connected');queue(50)}catch(e){show('login',true);connection('Locked');if(!/sign in required|session expired/i.test(e.message))set('loginError',e.message)}finally{working=false;$('signin').disabled=false;set('signin','Sign in')}})();
+
+</script>
+</body>
+</html>

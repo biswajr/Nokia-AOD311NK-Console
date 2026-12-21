@@ -1,0 +1,9 @@
+dist/
+__pycache__/
+*.pyc
+*.pem
+*.key
+admin.salt
+admin.verifier
+admin-session
+cellular-usage.json
